@@ -8,27 +8,7 @@
         "env": []
     },
     {
-        "id": "tab_ui_main",
-        "type": "ui_tab",
-        "name": "上下班打卡系統",
-        "icon": "dashboard",
-        "order": 1,
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "group_header",
-        "type": "ui_group",
-        "name": "上下班打卡區",
-        "tab": "tab_ui_main",
-        "order": 1,
-        "disp": false,
-        "width": "12",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "f74ec2071928651e",
+        "id": "ui_base_clean",
         "type": "ui_base",
         "theme": {
             "name": "theme-dark",
@@ -63,36 +43,36 @@
                     "edited": false
                 },
                 "page-backgroundColor": {
-                    "value": "#000000",
-                    "edited": true
+                    "value": "#111111",
+                    "edited": false
                 },
                 "page-sidebar-backgroundColor": {
-                    "value": "#0a0a0a",
-                    "edited": true
+                    "value": "#333333",
+                    "edited": false
                 },
                 "group-textColor": {
-                    "value": "#1bbfff",
+                    "value": "#0eb8c0",
                     "edited": false
                 },
                 "group-borderColor": {
-                    "value": "#000000",
-                    "edited": true
+                    "value": "#555555",
+                    "edited": false
                 },
                 "group-backgroundColor": {
-                    "value": "#000000",
-                    "edited": true
+                    "value": "#333333",
+                    "edited": false
                 },
                 "widget-textColor": {
-                    "value": "#ffffff",
-                    "edited": true
+                    "value": "#eeeeee",
+                    "edited": false
                 },
                 "widget-backgroundColor": {
                     "value": "#097479",
                     "edited": false
                 },
                 "widget-borderColor": {
-                    "value": "#000000",
-                    "edited": true
+                    "value": "#333333",
+                    "edited": false
                 },
                 "base-font": {
                     "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
@@ -102,17 +82,17 @@
                 "primary": "indigo",
                 "accents": "blue",
                 "warn": "red",
-                "background": "dark",
+                "background": "grey",
                 "palette": "dark"
             }
         },
         "site": {
             "name": "Node-RED Dashboard",
-            "hideToolbar": "false",
+            "hideToolbar": "true",
             "allowSwipe": "false",
             "lockMenu": "false",
             "allowTempTheme": "true",
-            "dateFormat": "DD/MM/YYYY",
+            "dateFormat": "YYYY/MM/DD",
             "sizes": {
                 "sx": 48,
                 "sy": 48,
@@ -124,6 +104,26 @@
                 "py": 0
             }
         }
+    },
+    {
+        "id": "tab_ui_main",
+        "type": "ui_tab",
+        "name": "上下班打卡系統",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "group_header",
+        "type": "ui_group",
+        "name": "上下班打卡區",
+        "tab": "tab_ui_main",
+        "order": 1,
+        "disp": false,
+        "width": "12",
+        "collapse": false,
+        "className": ""
     },
     {
         "id": "9bd98eb743349f53",
@@ -177,7 +177,7 @@
         "order": 1,
         "width": 12,
         "height": 0,
-        "format": "<style>\n    html,\n    body,\n    .nr-dashboard-theme,\n    md-content,\n    md-card,\n    ui-card-panel,\n    .nr-dashboard-cardcontainer,\n    .nr-dashboard-cardpanel {\n        background-color: #000000 !important;\n        color: #f8fafc !important;\n        box-shadow: none !important;\n    }\n\n    .nr-dashboard-theme ui-card-panel {\n        border: none !important;\n    }\n\n    .card-box {\n        background: #0a0a0a;\n        border: 1px solid #1f1f1f;\n        border-radius: 14px;\n        padding: 18px;\n        margin-bottom: 14px;\n        color: #f8fafc;\n        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);\n    }\n\n    .att-input {\n        background: #111111;\n        border: 1px solid #2d2d2d;\n        color: #ffffff;\n        padding: 8px 12px;\n        border-radius: 8px;\n        font-size: 0.9rem;\n        outline: none;\n    }\n\n    .att-input:focus {\n        border-color: #38bdf8;\n    }\n\n    .btn-action {\n        border: none;\n        border-radius: 8px;\n        padding: 10px 16px;\n        font-weight: bold;\n        cursor: pointer;\n        transition: opacity 0.2s;\n        font-size: 0.92rem;\n    }\n\n    .btn-action:hover {\n        opacity: 0.88;\n    }\n</style>\n\n<div class=\"card-box\">\n    <div\n        style=\"display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #1f1f1f; padding-bottom: 14px; margin-bottom: 14px;\">\n        <div>\n            <div style=\"font-size: 1.25rem; font-weight: bold; color: #ffffff;\">🏢 雲端智慧考勤與生產力監控系統</div>\n            <div style=\"font-size: 0.82rem; color: #94a3b8; margin-top: 4px;\">支援 200 人獨立分流計時・三態生產力即時分析</div>\n        </div>\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem;\">\n            👤 本機獨立登入：<b style=\"color: #38bdf8;\">{{me.userId}} ({{me.userName}})</b>\n        </div>\n    </div>\n\n    <div style=\"display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px;\">\n        <input type=\"text\" class=\"att-input\" ng-model=\"inputId\" placeholder=\"輸入員工編號 (如 J115218132)\" style=\"flex: 1; min-width: 160px;\">\n        <input type=\"text\" class=\"att-input\" ng-model=\"inputName\" placeholder=\"輸入姓名 (選填)\" style=\"flex: 1; min-width: 130px;\">\n        <button class=\"btn-action\" style=\"background: #0284c7; color: #ffffff;\" ng-click=\"switchUser()\">\n            🔄 切換 / 登入\n        </button>\n        <a href=\"/export-excel\" target=\"_blank\" class=\"btn-action\"\n            style=\"background: #1e293b; color: #e2e8f0; text-decoration: none; border: 1px solid #334155;\">\n            📥 匯出 CSV 報表\n        </a>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;\">\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 12px; border-radius: 10px; text-align: center;\">\n            <div style=\"font-size: 0.78rem; color: #94a3b8;\">目前出勤狀態</div>\n            <div style=\"font-size: 1.1rem; font-weight: bold; margin-top: 4px;\"\n                ng-style=\"{'color': me.status === '上班中' ? '#10b981' : (me.status === '已下班' ? '#f59e0b' : '#94a3b8')}\">\n                {{me.status}}\n            </div>\n        </div>\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 12px; border-radius: 10px; text-align: center;\">\n            <div style=\"font-size: 0.78rem; color: #94a3b8;\">上班打卡時間</div>\n            <div style=\"font-size: 1.1rem; font-weight: bold; color: #ffffff; font-family: monospace; margin-top: 4px;\">\n                {{me.clockInTime}}\n            </div>\n        </div>\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 12px; border-radius: 10px; text-align: center;\">\n            <div style=\"font-size: 0.78rem; color: #94a3b8;\">下班打卡時間</div>\n            <div style=\"font-size: 1.1rem; font-weight: bold; color: #ffffff; font-family: monospace; margin-top: 4px;\">\n                {{me.clockOutTime}}\n            </div>\n        </div>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;\">\n        <button class=\"btn-action\" style=\"background: #059669; color: #ffffff; padding: 12px; font-size: 1rem;\" ng-click=\"doClock('clock_in')\">\n            ➡️ 上班打卡 (Clock In)\n        </button>\n        <button class=\"btn-action\" style=\"background: #dc2626; color: #ffffff; padding: 12px; font-size: 1rem;\" ng-click=\"doClock('clock_out')\">\n            ⬅️ 下班打卡 & 寫入 Log 結算\n        </button>\n    </div>\n\n    <div\n        style=\"background: #111111; border: 1px solid #1f1f1f; border-radius: 8px; padding: 10px 14px; font-size: 0.85rem;\">\n        <div style=\"color: #94a3b8; margin-bottom: 4px;\">🌐 油猴上一個偵測前景網頁：</div>\n        <div style=\"font-weight: bold; word-break: break-all; font-family: monospace;\"\n            ng-style=\"{'color': me.isWhitelist ? '#10b981' : '#ef4444'}\">\n            {{me.currentUrl}} {{me.isWhitelist ? '(生產力)' : '(非生產力)'}}\n            <span ng-if=\"me.isNeutral\" style=\"color: #94a3b8; font-weight: normal;\"> — [目前停留打卡系統・中性計時中]</span>\n        </div>\n    </div>\n</div>\n\n<script>\n(function(scope) {\n    var savedId = localStorage.getItem('nr_att_userId') || 'EMP001';\n    var savedName = localStorage.getItem('nr_att_userName') || 'Anny';\n    scope.inputId = savedId;\n    scope.inputName = '';\n    scope.me = {\n        userId: savedId,\n        userName: savedName,\n        status: '尚未打卡',\n        clockInTime: '--:--:--',\n        clockOutTime: '--:--:--',\n        currentUrl: 'https://github.com',\n        isWhitelist: true,\n        isNeutral: true\n    };\n\n    scope.switchUser = function() {\n        var uid = (scope.inputId || '').trim().toUpperCase();\n        if (!uid) return;\n        var uname = (scope.inputName || '').trim() || uid;\n        localStorage.setItem('nr_att_userId', uid);\n        localStorage.setItem('nr_att_userName', uname);\n        scope.me.userId = uid;\n        scope.me.userName = uname;\n        scope.send({ payload: { action: 'login', userId: uid, userName: uname } });\n    };\n\n    scope.doClock = function(act) {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        var uname = localStorage.getItem('nr_att_userName') || uid;\n        scope.send({ payload: { action: act, userId: uid, userName: uname } });\n    };\n\n    function pingSystemView() {\n        if (!document.hidden) {\n            var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n            scope.send({ payload: { action: 'neutral_ping', userId: uid } });\n        }\n    }\n    setInterval(pingSystemView, 1000);\n    window.addEventListener('focus', pingSystemView);\n\n    function syncHeader(m) {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        var map = (m && m.payload && m.payload.usersMap) || (m && m.usersMap);\n        if (map && map[uid]) {\n            scope.me = Object.assign({}, map[uid]);\n        }\n    }\n    scope.$watch('msg.tick', function() { syncHeader(scope.msg); });\n    scope.$watch('msg', function(m) { syncHeader(m); }, true);\n\n    setTimeout(function() {\n        scope.send({ payload: { action: 'login', userId: savedId, userName: savedName } });\n        pingSystemView();\n    }, 300);\n})(scope);\n</script>",
+        "format": "<style>\n    html,\n    body,\n    .nr-dashboard-theme,\n    md-content,\n    md-card,\n    ui-card-panel,\n    .nr-dashboard-cardcontainer,\n    .nr-dashboard-cardpanel,\n    md-toolbar {\n        background-color: #000000 !important;\n        color: #f8fafc !important;\n        box-shadow: none !important;\n    }\n\n    .nr-dashboard-theme ui-card-panel {\n        border: none !important;\n    }\n\n    .card-box {\n        background: #0a0a0a;\n        border: 1px solid #1f1f1f;\n        border-radius: 14px;\n        padding: 18px;\n        margin-bottom: 14px;\n        color: #f8fafc;\n        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);\n    }\n\n    .att-input {\n        background: #111111;\n        border: 1px solid #2d2d2d;\n        color: #ffffff;\n        padding: 8px 12px;\n        border-radius: 8px;\n        font-size: 0.9rem;\n        outline: none;\n    }\n\n    .att-input:focus {\n        border-color: #38bdf8;\n    }\n\n    .btn-action {\n        border: none;\n        border-radius: 8px;\n        padding: 10px 16px;\n        font-weight: bold;\n        cursor: pointer;\n        transition: opacity 0.2s;\n        font-size: 0.92rem;\n    }\n\n    .btn-action:hover {\n        opacity: 0.88;\n    }\n</style>\n\n<div class=\"card-box\">\n    <div\n        style=\"display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #1f1f1f; padding-bottom: 14px; margin-bottom: 14px;\">\n        <div>\n            <div style=\"font-size: 1.25rem; font-weight: bold; color: #ffffff;\">🏢 雲端智慧考勤與生產力監控系統</div>\n            <div style=\"font-size: 0.82rem; color: #94a3b8; margin-top: 4px;\">支援 200 人獨立分流計時・三態生產力即時分析</div>\n        </div>\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem;\">\n            👤 本機獨立登入：<b style=\"color: #38bdf8;\">{{me.userId}} ({{me.userName}})</b>\n        </div>\n    </div>\n\n    <div style=\"display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px;\">\n        <input type=\"text\" class=\"att-input\" ng-model=\"inputId\" placeholder=\"輸入員工編號 (如 J115218132)\" style=\"flex: 1; min-width: 160px;\">\n        <input type=\"text\" class=\"att-input\" ng-model=\"inputName\" placeholder=\"輸入姓名 (選填)\" style=\"flex: 1; min-width: 130px;\">\n        <button class=\"btn-action\" style=\"background: #0284c7; color: #ffffff;\" ng-click=\"switchUser()\">\n            🔄 切換 / 登入\n        </button>\n        <a href=\"/export-excel\" target=\"_blank\" class=\"btn-action\"\n            style=\"background: #1e293b; color: #e2e8f0; text-decoration: none; border: 1px solid #334155;\">\n            📥 匯出 CSV 報表\n        </a>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;\">\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 12px; border-radius: 10px; text-align: center;\">\n            <div style=\"font-size: 0.78rem; color: #94a3b8;\">目前出勤狀態</div>\n            <div style=\"font-size: 1.1rem; font-weight: bold; margin-top: 4px;\"\n                ng-style=\"{'color': me.status === '上班中' ? '#10b981' : (me.status === '已下班' ? '#f59e0b' : '#94a3b8')}\">\n                {{me.status}}\n            </div>\n        </div>\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 12px; border-radius: 10px; text-align: center;\">\n            <div style=\"font-size: 0.78rem; color: #94a3b8;\">上班打卡時間</div>\n            <div style=\"font-size: 1.1rem; font-weight: bold; color: #ffffff; font-family: monospace; margin-top: 4px;\">\n                {{me.clockInTime}}\n            </div>\n        </div>\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 12px; border-radius: 10px; text-align: center;\">\n            <div style=\"font-size: 0.78rem; color: #94a3b8;\">下班打卡時間</div>\n            <div style=\"font-size: 1.1rem; font-weight: bold; color: #ffffff; font-family: monospace; margin-top: 4px;\">\n                {{me.clockOutTime}}\n            </div>\n        </div>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;\">\n        <button class=\"btn-action\" style=\"background: #059669; color: #ffffff; padding: 12px; font-size: 1rem;\" ng-click=\"doClock('clock_in')\">\n            ➡️ 上班打卡 (Clock In)\n        </button>\n        <button class=\"btn-action\" style=\"background: #dc2626; color: #ffffff; padding: 12px; font-size: 1rem;\" ng-click=\"doClock('clock_out')\">\n            ⬅️ 下班打卡 & 寫入 Log 結算\n        </button>\n    </div>\n\n    <div\n        style=\"background: #111111; border: 1px solid #1f1f1f; border-radius: 8px; padding: 10px 14px; font-size: 0.85rem;\">\n        <div style=\"color: #94a3b8; margin-bottom: 4px;\">🌐 油猴上一個偵測前景網頁：</div>\n        <div style=\"font-weight: bold; word-break: break-all; font-family: monospace;\"\n            ng-style=\"{'color': me.isWhitelist ? '#10b981' : '#ef4444'}\">\n            {{me.currentUrl}} {{me.isWhitelist ? '(生產力)' : '(非生產力)'}}\n            <span ng-if=\"me.isNeutral\" style=\"color: #94a3b8; font-weight: normal;\"> — [目前停留打卡系統・中性計時中]</span>\n        </div>\n    </div>\n</div>\n\n<script>\n(function(scope) {\n    var savedId = localStorage.getItem('nr_att_userId') || 'EMP001';\n    var savedName = localStorage.getItem('nr_att_userName') || 'Anny';\n    scope.inputId = savedId;\n    scope.inputName = '';\n    scope.me = {\n        userId: savedId,\n        userName: savedName,\n        status: '尚未打卡',\n        clockInTime: '--:--:--',\n        clockOutTime: '--:--:--',\n        currentUrl: 'https://github.com',\n        isWhitelist: true,\n        isNeutral: true\n    };\n\n    scope.switchUser = function() {\n        var uid = (scope.inputId || '').trim().toUpperCase();\n        if (!uid) return;\n        var uname = (scope.inputName || '').trim() || uid;\n        localStorage.setItem('nr_att_userId', uid);\n        localStorage.setItem('nr_att_userName', uname);\n        scope.me.userId = uid;\n        scope.me.userName = uname;\n        scope.send({ payload: { action: 'login', userId: uid, userName: uname } });\n    };\n\n    scope.doClock = function(act) {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        var uname = localStorage.getItem('nr_att_userName') || uid;\n        scope.send({ payload: { action: act, userId: uid, userName: uname } });\n    };\n\n    function pingSystemView() {\n        if (!document.hidden) {\n            var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n            scope.send({ payload: { action: 'neutral_ping', userId: uid } });\n        }\n    }\n    setInterval(pingSystemView, 1000);\n    window.addEventListener('focus', pingSystemView);\n\n    function syncHeader(m) {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        var map = (m && m.payload && m.payload.usersMap) || (m && m.usersMap);\n        if (map && map[uid]) {\n            scope.me = Object.assign({}, map[uid]);\n        }\n    }\n    scope.$watch('msg.tick', function() { syncHeader(scope.msg); });\n    scope.$watch('msg', function(m) { syncHeader(m); }, true);\n\n    setTimeout(function() {\n        scope.send({ payload: { action: 'login', userId: savedId, userName: savedName } });\n        pingSystemView();\n    }, 300);\n})(scope);\n</script>",
         "storeOutMessages": true,
         "fwdInMessages": false,
         "resendOnRefresh": true,
@@ -398,13 +398,5 @@
         "x": 650,
         "y": 540,
         "wires": []
-    },
-    {
-        "id": "e0167db23e5b1534",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "node-red-dashboard": "3.6.6"
-        }
     }
 ]
