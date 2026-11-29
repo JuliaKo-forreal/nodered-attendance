@@ -1,8 +1,8 @@
 [
     {
-        "id": "ceec7a3b96e0c15c",
+        "id": "d743d8407d827d21",
         "type": "tab",
-        "label": "流程2",
+        "label": "雲端考勤系統",
         "disabled": false,
         "info": "",
         "env": []
@@ -71,7 +71,7 @@
                     "edited": true
                 },
                 "group-textColor": {
-                    "value": "#0eb8c0",
+                    "value": "#1bbfff",
                     "edited": false
                 },
                 "group-borderColor": {
@@ -126,9 +126,9 @@
         }
     },
     {
-        "id": "63ef4007ddee9f74",
+        "id": "9bd98eb743349f53",
         "type": "inject",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "name": "系統啟動初始化",
         "props": [
             {
@@ -146,17 +146,18 @@
         "y": 140,
         "wires": [
             [
-                "71295b85e243a6d6"
+                "5d38c3f5f5638113"
             ]
         ]
     },
     {
-        "id": "71295b85e243a6d6",
+        "id": "5d38c3f5f5638113",
         "type": "function",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "name": "初始化多人員工資料庫與白名單",
-        "func": "let users = flow.get('users') || {};\n\nif (!users['EMP001']) {\n    users['EMP001'] = {\n        userId: 'EMP001',\n        userName: 'Anny',\n        status: '尚未打卡',\n        clockInTime: '--:--:--',\n        clockOutTime: '--:--:--',\n        clockInTs: null,\n        currentUrl: 'https://github.com',\n        isWhitelist: true,\n        wlSeconds: 0,\n        idleSeconds: 0,\n        totalSeconds: 0\n    };\n}\n\nconst whitelist = flow.get('whitelist') || [\n    'github.com',\n    'gitlab.com',\n    'stackoverflow.com',\n    'localhost',\n    '192.168.117.12',\n    'docs.google.com',\n    'notion.so',\n    'chatgpt.com',\n    'gemini.google.com'\n];\n\nflow.set('users', users);\nflow.set('whitelist', whitelist);\nreturn null;",
+        "func": "let users = flow.get('users') || {};\nif (!users['EMP001']) {\n    users['EMP001'] = {\n        userId: 'EMP001',\n        userName: 'Anny',\n        status: '尚未打卡',\n        clockInTime: '--:--:--',\n        clockOutTime: '--:--:--',\n        clockInTs: null,\n        currentUrl: 'https://github.com',\n        isWhitelist: true,\n        isNeutral: true,\n        wlSeconds: 0,\n        idleSeconds: 0,\n        neutralSeconds: 0,\n        totalSeconds: 0\n    };\n}\nflow.set('users', users);\nreturn msg;",
         "outputs": 1,
+        "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
@@ -168,95 +169,97 @@
         ]
     },
     {
-        "id": "8debc9eb09278322",
+        "id": "828a43082aca695a",
         "type": "ui_template",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "group": "group_header",
         "name": "Header、多人登入與打卡機 UI",
         "order": 1,
         "width": 12,
         "height": 0,
-        "format": "<style>\n    body.nr-dashboard-theme,\n    md-content.nr-dashboard-theme,\n    .nr-dashboard-theme ui-card-panel,\n    .nr-dashboard-cardpanel,\n    .nr-dashboard-cardcontainer {\n        background-color: #000000 !important;\n        background: #000000 !important;\n        box-shadow: none !important;\n    }\n    md-content.nr-dashboard-theme {\n        padding: 16px 24px !important;\n    }\n    .nr-dashboard-theme md-toolbar {\n        background-color: #000000 !important;\n        border-bottom: 1px solid #1a1a1a !important;\n    }\n    .card-box {\n        background: #0a0a0a;\n        border: 1px solid #1f1f1f;\n        border-radius: 12px;\n        padding: 20px 24px;\n        margin-bottom: 16px;\n        color: #cbd5e1;\n        box-sizing: border-box;\n        width: 100%;\n    }\n    .input-dark {\n        background: #111111;\n        border: 1px solid #2a2a2a;\n        color: #ffffff;\n        padding: 8px 12px;\n        border-radius: 8px;\n        font-size: 0.9rem;\n        outline: none;\n    }\n    .btn-login {\n        background: #2563eb;\n        color: #ffffff;\n        border: none;\n        padding: 8px 16px;\n        border-radius: 8px;\n        font-weight: bold;\n        cursor: pointer;\n    }\n    .btn-login:hover { background: #3b82f6; }\n    .btn-export {\n        background: #0f766e;\n        color: #ffffff;\n        text-decoration: none;\n        padding: 8px 14px;\n        border-radius: 8px;\n        font-size: 0.85rem;\n        font-weight: bold;\n        display: inline-flex;\n        align-items: center;\n        gap: 6px;\n        border: 1px solid #14b8a6;\n    }\n    .btn-export:hover { background: #115e59; }\n    .btn-clock-in {\n        width: 100%;\n        padding: 15px;\n        background: #059669;\n        color: #ffffff;\n        font-size: 1.1rem;\n        font-weight: bold;\n        border: none;\n        border-radius: 10px;\n        cursor: pointer;\n        margin-top: 15px;\n    }\n    .btn-clock-in:hover { background: #10b981; }\n    .btn-clock-out {\n        width: 100%;\n        padding: 15px;\n        background: #dc2626;\n        color: #ffffff;\n        font-size: 1.1rem;\n        font-weight: bold;\n        border: none;\n        border-radius: 10px;\n        cursor: pointer;\n        margin-top: 10px;\n    }\n    .btn-clock-out:hover { background: #ef4444; }\n</style>\n\n<div class=\"card-box\">\n    <div style=\"display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;\">\n        <div style=\"display: flex; flex-wrap: wrap; gap: 8px; align-items: center;\">\n            <span style=\"font-weight: bold; color: #ffffff;\">👤 本機登入切換：</span>\n            <input type=\"text\" ng-model=\"inputId\" placeholder=\"員編 (EMP001)\" class=\"input-dark\" style=\"width: 130px;\">\n            <input type=\"text\" ng-model=\"inputName\" placeholder=\"姓名 (王小明)\" class=\"input-dark\" style=\"width: 130px;\">\n            <button class=\"btn-login\" ng-click=\"loginUser()\">切換 / 登入</button>\n        </div>\n        <a href=\"/export-excel\" target=\"_blank\" class=\"btn-export\">📥 匯出全部人員考勤報表 (Excel / CSV)</a>\n    </div>\n    <div style=\"margin-top: 10px; font-size: 0.9rem;\">\n        本機獨立登入：<b style=\"color: #38bdf8;\">{{me.userId}} ({{me.userName}})</b>\n        <span style=\"color: #64748b; font-size: 0.8rem; margin-left: 8px;\">（已綁定此瀏覽器，不受他人登入影響）</span>\n    </div>\n</div>\n\n<div class=\"card-box\" style=\"padding: 14px 20px; font-size: 0.85rem;\">\n    ℹ️ <b>勤怠與效能規定：</b>常態班表為 <span style=\"color: #f59e0b; font-weight: bold;\">09:00 - 18:00</span>（含 1 小時午休，正常工時 8 小時）。下班打卡後系統會自動將工時與生產力紀錄寫入 <code>/data/attendance_log.csv</code>。<span style=\"color: #38bdf8; font-weight: bold;\">效能標準：白名單網站時數 / 總工作時數 ≥ 80% (綠燈)。</span>\n</div>\n\n<div class=\"card-box\">\n    <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;\">\n        <div style=\"font-size: 1.1rem; font-weight: bold; color: #ffffff;\">\n            🖐️ 辦公桌打卡機 — <span style=\"color: #38bdf8;\">{{me.userName}} ({{me.userId}})</span>\n        </div>\n        <span style=\"background: #1e293b; color: #94a3b8; padding: 4px 12px; border-radius: 14px; font-size: 0.8rem;\">\n            {{me.status}}\n        </span>\n    </div>\n\n    <div style=\"background: #111111; border: 1px solid #1f1f1f; border-radius: 10px; padding: 14px; font-size: 0.9rem; line-height: 1.8;\">\n        <div style=\"display: flex; justify-content: space-between;\">\n            <span>🖥️ 伺服器位址：</span>\n            <span style=\"font-family: monospace; color: #e2e8f0;\">192.168.117.12:8090</span>\n        </div>\n        <div style=\"display: flex; justify-content: space-between;\">\n            <span>📍 打卡驗證狀態：</span>\n            <span style=\"color: #10b981; font-weight: bold;\">✔ 驗證通過 ({{me.userId}})</span>\n        </div>\n        <div style=\"display: flex; justify-content: space-between;\">\n            <span>🌐 油猴即時偵測網頁：</span>\n            <span style=\"font-family: monospace;\" ng-style=\"{'color': me.isWhitelist ? '#10b981' : '#f87171'}\">\n                {{me.currentUrl}} ({{me.isWhitelist ? '白名單' : '非生產力'}})\n            </span>\n        </div>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px;\">\n        <div style=\"background: #111111; border: 1px solid #1f1f1f; border-radius: 10px; padding: 14px; text-align: center;\">\n            <div style=\"font-size: 0.8rem; color: #94a3b8;\">上班打卡時間</div>\n            <div style=\"font-size: 1.5rem; font-weight: bold; color: #ffffff; font-family: monospace; margin-top: 4px;\">\n                {{me.clockInTime}}\n            </div>\n        </div>\n        <div style=\"background: #111111; border: 1px solid #1f1f1f; border-radius: 10px; padding: 14px; text-align: center;\">\n            <div style=\"font-size: 0.8rem; color: #94a3b8;\">下班打卡時間</div>\n            <div style=\"font-size: 1.5rem; font-weight: bold; color: #ffffff; font-family: monospace; margin-top: 4px;\">\n                {{me.clockOutTime}}\n            </div>\n        </div>\n    </div>\n\n    <button class=\"btn-clock-in\" ng-click=\"sendAction('clock_in')\">➡️ 上班打卡 (Clock In)</button>\n    <button class=\"btn-clock-out\" ng-click=\"sendAction('clock_out')\">🛑 下班打卡 & 寫入 Log 結算</button>\n</div>\n\n<script>\n(function(scope) {\n    function getDefaultMe() {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        var uname = localStorage.getItem('nr_att_userName') || 'Anny';\n        return {\n            userId: uid,\n            userName: uname,\n            status: '尚未打卡',\n            clockInTime: '--:--:--',\n            clockOutTime: '--:--:--',\n            currentUrl: 'https://github.com',\n            isWhitelist: true\n        };\n    }\n    scope.me = getDefaultMe();\n\n    scope.$watch('msg', function(m) {\n        if (m && m.usersMap) {\n            var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n            if (m.usersMap[uid]) {\n                scope.me = m.usersMap[uid];\n            } else {\n                scope.me = getDefaultMe();\n            }\n        }\n    });\n\n    setTimeout(function() {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        var uname = localStorage.getItem('nr_att_userName') || 'Anny';\n        scope.send({ payload: { action: 'login', userId: uid, userName: uname } });\n    }, 300);\n\n    scope.loginUser = function() {\n        var uid = (scope.inputId || '').trim().toUpperCase();\n        var uname = (scope.inputName || '').trim();\n        if (!uid) return;\n        if (!uname) uname = uid;\n        localStorage.setItem('nr_att_userId', uid);\n        localStorage.setItem('nr_att_userName', uname);\n        scope.me.userId = uid;\n        scope.me.userName = uname;\n        scope.send({ payload: { action: 'login', userId: uid, userName: uname } });\n        scope.inputId = '';\n        scope.inputName = '';\n    };\n\n    scope.sendAction = function(act) {\n        var currentUid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        scope.send({ payload: { action: act, userId: currentUid } });\n    };\n})(scope);\n</script>",
+        "format": "<style>\n    html,\n    body,\n    .nr-dashboard-theme,\n    md-content,\n    md-card,\n    ui-card-panel,\n    .nr-dashboard-cardcontainer,\n    .nr-dashboard-cardpanel {\n        background-color: #000000 !important;\n        color: #f8fafc !important;\n        box-shadow: none !important;\n    }\n\n    .nr-dashboard-theme ui-card-panel {\n        border: none !important;\n    }\n\n    .card-box {\n        background: #0a0a0a;\n        border: 1px solid #1f1f1f;\n        border-radius: 14px;\n        padding: 18px;\n        margin-bottom: 14px;\n        color: #f8fafc;\n        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);\n    }\n\n    .att-input {\n        background: #111111;\n        border: 1px solid #2d2d2d;\n        color: #ffffff;\n        padding: 8px 12px;\n        border-radius: 8px;\n        font-size: 0.9rem;\n        outline: none;\n    }\n\n    .att-input:focus {\n        border-color: #38bdf8;\n    }\n\n    .btn-action {\n        border: none;\n        border-radius: 8px;\n        padding: 10px 16px;\n        font-weight: bold;\n        cursor: pointer;\n        transition: opacity 0.2s;\n        font-size: 0.92rem;\n    }\n\n    .btn-action:hover {\n        opacity: 0.88;\n    }\n</style>\n\n<div class=\"card-box\">\n    <div\n        style=\"display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #1f1f1f; padding-bottom: 14px; margin-bottom: 14px;\">\n        <div>\n            <div style=\"font-size: 1.25rem; font-weight: bold; color: #ffffff;\">🏢 雲端智慧考勤與生產力監控系統</div>\n            <div style=\"font-size: 0.82rem; color: #94a3b8; margin-top: 4px;\">支援 200 人獨立分流計時・三態生產力即時分析</div>\n        </div>\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem;\">\n            👤 本機獨立登入：<b style=\"color: #38bdf8;\">{{me.userId}} ({{me.userName}})</b>\n        </div>\n    </div>\n\n    <div style=\"display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px;\">\n        <input type=\"text\" class=\"att-input\" ng-model=\"inputId\" placeholder=\"輸入員工編號 (如 J115218132)\" style=\"flex: 1; min-width: 160px;\">\n        <input type=\"text\" class=\"att-input\" ng-model=\"inputName\" placeholder=\"輸入姓名 (選填)\" style=\"flex: 1; min-width: 130px;\">\n        <button class=\"btn-action\" style=\"background: #0284c7; color: #ffffff;\" ng-click=\"switchUser()\">\n            🔄 切換 / 登入\n        </button>\n        <a href=\"/export-excel\" target=\"_blank\" class=\"btn-action\"\n            style=\"background: #1e293b; color: #e2e8f0; text-decoration: none; border: 1px solid #334155;\">\n            📥 匯出 CSV 報表\n        </a>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;\">\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 12px; border-radius: 10px; text-align: center;\">\n            <div style=\"font-size: 0.78rem; color: #94a3b8;\">目前出勤狀態</div>\n            <div style=\"font-size: 1.1rem; font-weight: bold; margin-top: 4px;\"\n                ng-style=\"{'color': me.status === '上班中' ? '#10b981' : (me.status === '已下班' ? '#f59e0b' : '#94a3b8')}\">\n                {{me.status}}\n            </div>\n        </div>\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 12px; border-radius: 10px; text-align: center;\">\n            <div style=\"font-size: 0.78rem; color: #94a3b8;\">上班打卡時間</div>\n            <div style=\"font-size: 1.1rem; font-weight: bold; color: #ffffff; font-family: monospace; margin-top: 4px;\">\n                {{me.clockInTime}}\n            </div>\n        </div>\n        <div\n            style=\"background: #111111; border: 1px solid #1f1f1f; padding: 12px; border-radius: 10px; text-align: center;\">\n            <div style=\"font-size: 0.78rem; color: #94a3b8;\">下班打卡時間</div>\n            <div style=\"font-size: 1.1rem; font-weight: bold; color: #ffffff; font-family: monospace; margin-top: 4px;\">\n                {{me.clockOutTime}}\n            </div>\n        </div>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;\">\n        <button class=\"btn-action\" style=\"background: #059669; color: #ffffff; padding: 12px; font-size: 1rem;\" ng-click=\"doClock('clock_in')\">\n            ➡️ 上班打卡 (Clock In)\n        </button>\n        <button class=\"btn-action\" style=\"background: #dc2626; color: #ffffff; padding: 12px; font-size: 1rem;\" ng-click=\"doClock('clock_out')\">\n            ⬅️ 下班打卡 & 寫入 Log 結算\n        </button>\n    </div>\n\n    <div\n        style=\"background: #111111; border: 1px solid #1f1f1f; border-radius: 8px; padding: 10px 14px; font-size: 0.85rem;\">\n        <div style=\"color: #94a3b8; margin-bottom: 4px;\">🌐 油猴上一個偵測前景網頁：</div>\n        <div style=\"font-weight: bold; word-break: break-all; font-family: monospace;\"\n            ng-style=\"{'color': me.isWhitelist ? '#10b981' : '#ef4444'}\">\n            {{me.currentUrl}} {{me.isWhitelist ? '(生產力)' : '(非生產力)'}}\n            <span ng-if=\"me.isNeutral\" style=\"color: #94a3b8; font-weight: normal;\"> — [目前停留打卡系統・中性計時中]</span>\n        </div>\n    </div>\n</div>\n\n<script>\n(function(scope) {\n    var savedId = localStorage.getItem('nr_att_userId') || 'EMP001';\n    var savedName = localStorage.getItem('nr_att_userName') || 'Anny';\n    scope.inputId = savedId;\n    scope.inputName = '';\n    scope.me = {\n        userId: savedId,\n        userName: savedName,\n        status: '尚未打卡',\n        clockInTime: '--:--:--',\n        clockOutTime: '--:--:--',\n        currentUrl: 'https://github.com',\n        isWhitelist: true,\n        isNeutral: true\n    };\n\n    scope.switchUser = function() {\n        var uid = (scope.inputId || '').trim().toUpperCase();\n        if (!uid) return;\n        var uname = (scope.inputName || '').trim() || uid;\n        localStorage.setItem('nr_att_userId', uid);\n        localStorage.setItem('nr_att_userName', uname);\n        scope.me.userId = uid;\n        scope.me.userName = uname;\n        scope.send({ payload: { action: 'login', userId: uid, userName: uname } });\n    };\n\n    scope.doClock = function(act) {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        var uname = localStorage.getItem('nr_att_userName') || uid;\n        scope.send({ payload: { action: act, userId: uid, userName: uname } });\n    };\n\n    function pingSystemView() {\n        if (!document.hidden) {\n            var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n            scope.send({ payload: { action: 'neutral_ping', userId: uid } });\n        }\n    }\n    setInterval(pingSystemView, 1000);\n    window.addEventListener('focus', pingSystemView);\n\n    function syncHeader(m) {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        var map = (m && m.payload && m.payload.usersMap) || (m && m.usersMap);\n        if (map && map[uid]) {\n            scope.me = Object.assign({}, map[uid]);\n        }\n    }\n    scope.$watch('msg.tick', function() { syncHeader(scope.msg); });\n    scope.$watch('msg', function(m) { syncHeader(m); }, true);\n\n    setTimeout(function() {\n        scope.send({ payload: { action: 'login', userId: savedId, userName: savedName } });\n        pingSystemView();\n    }, 300);\n})(scope);\n</script>",
         "storeOutMessages": true,
         "fwdInMessages": false,
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
         "x": 190,
-        "y": 240,
+        "y": 220,
         "wires": [
             [
-                "332dad1398eb745c"
+                "c69c25a7fc4f1255"
             ]
         ]
     },
     {
-        "id": "7cb339ce0ee6fdb8",
+        "id": "350b7dc18a0a9bce",
         "type": "ui_template",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "group": "group_header",
         "name": "工時計算UI",
         "order": 2,
         "width": 12,
         "height": 0,
-        "format": "<div class=\"card-box\">\n    <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;\">\n        <b style=\"font-size: 1.05rem; color: #ffffff;\">⏱️ 實時工時與加班分段計算 ({{me.userId}})</b>\n        <span style=\"background: #111111; border: 1px solid #1f1f1f; color: #94a3b8; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem;\">\n            已扣除午休 1 hr\n        </span>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 12px;\">\n        <div style=\"background: #111111; border: 1px solid #1f1f1f; padding: 14px; border-radius: 10px;\">\n            <div style=\"font-size: 0.8rem; color: #94a3b8;\">正常工時</div>\n            <div style=\"font-size: 1.5rem; font-weight: bold; color: #10b981; font-family: monospace; margin-top: 4px;\">\n                {{me.normalHours}} <span style=\"font-size: 0.9rem; color: #94a3b8;\">/ 8 hr</span>\n            </div>\n        </div>\n        <div style=\"background: #111111; border: 1px solid #1f1f1f; padding: 14px; border-radius: 10px;\">\n            <div style=\"font-size: 0.8rem; color: #94a3b8;\">總加班時數</div>\n            <div style=\"font-size: 1.5rem; font-weight: bold; color: #f59e0b; font-family: monospace; margin-top: 4px;\">\n                {{me.otTotalHours}} <span style=\"font-size: 0.9rem; color: #94a3b8;\">小時</span>\n            </div>\n        </div>\n    </div>\n\n    <div style=\"background: #111111; border: 1px solid #1f1f1f; border-radius: 8px; padding: 12px 14px; margin-top: 12px; font-size: 0.85rem; line-height: 1.8;\">\n        <div style=\"display: flex; justify-content: space-between;\">\n            <span>平時加班前 2 小時 (x1.34)</span>\n            <span style=\"font-family: monospace; color: #e2e8f0;\">{{me.otTier1Hours}} 小時</span>\n        </div>\n        <div style=\"display: flex; justify-content: space-between;\">\n            <span>平時加班後 2 小時 (x1.67)</span>\n            <span style=\"font-family: monospace; color: #e2e8f0;\">{{me.otTier2Hours}} 小時</span>\n        </div>\n    </div>\n</div>\n\n<script>\n(function(scope) {\n    scope.me = {\n        userId: localStorage.getItem('nr_att_userId') || 'EMP001',\n        normalHours: '0.00',\n        otTotalHours: '0.00',\n        otTier1Hours: '0.00',\n        otTier2Hours: '0.00'\n    };\n    scope.$watch('msg', function(m) {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        scope.me.userId = uid;\n        if (m && m.usersMap && m.usersMap[uid]) {\n            scope.me = m.usersMap[uid];\n        }\n    });\n})(scope);\n</script>",
+        "format": "<div class=\"card-box\">\n    <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;\">\n        <b style=\"font-size: 1.05rem; color: #ffffff;\">⏱️ 實時工時與加班分段計算 ({{me.userId}})</b>\n        <span style=\"background: #111111; border: 1px solid #1f1f1f; color: #94a3b8; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem;\">\n            已扣除午休 1 hr\n        </span>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 12px;\">\n        <div style=\"background: #111111; border: 1px solid #1f1f1f; padding: 14px; border-radius: 10px;\">\n            <div style=\"font-size: 0.8rem; color: #94a3b8;\">正常工時</div>\n            <div style=\"font-size: 1.5rem; font-weight: bold; color: #10b981; font-family: monospace; margin-top: 4px;\">\n                {{me.normalHours}} <span style=\"font-size: 0.9rem; color: #94a3b8;\">/ 8 hr</span>\n            </div>\n        </div>\n        <div style=\"background: #111111; border: 1px solid #1f1f1f; padding: 14px; border-radius: 10px;\">\n            <div style=\"font-size: 0.8rem; color: #94a3b8;\">總加班時數</div>\n            <div style=\"font-size: 1.5rem; font-weight: bold; color: #f59e0b; font-family: monospace; margin-top: 4px;\">\n                {{me.otTotalHours}} <span style=\"font-size: 0.9rem; color: #94a3b8;\">小時</span>\n            </div>\n        </div>\n    </div>\n\n    <div style=\"background: #111111; border: 1px solid #1f1f1f; border-radius: 8px; padding: 12px 14px; margin-top: 12px; font-size: 0.85rem; line-height: 1.8;\">\n        <div style=\"display: flex; justify-content: space-between;\">\n            <span>平時加班前 2 小時 (x1.34)</span>\n            <span style=\"font-family: monospace; color: #e2e8f0;\">{{me.otTier1Hours}} 小時</span>\n        </div>\n        <div style=\"display: flex; justify-content: space-between;\">\n            <span>平時加班後 2 小時 (x1.67)</span>\n            <span style=\"font-family: monospace; color: #e2e8f0;\">{{me.otTier2Hours}} 小時</span>\n        </div>\n    </div>\n</div>\n\n<script>\n(function(scope) {\n    scope.me = {\n        userId: localStorage.getItem('nr_att_userId') || 'EMP001',\n        normalHours: '0.00',\n        otTotalHours: '0.00',\n        otTier1Hours: '0.00',\n        otTier2Hours: '0.00'\n    };\n    function syncHours(m) {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        scope.me.userId = uid;\n        var map = (m && m.payload && m.payload.usersMap) || (m && m.usersMap);\n        if (map && map[uid]) {\n            scope.me = Object.assign({}, map[uid]);\n        }\n    }\n    scope.$watch('msg.tick', function() { syncHours(scope.msg); });\n    scope.$watch('msg', function(m) { syncHours(m); }, true);\n})(scope);\n</script>",
         "storeOutMessages": true,
         "fwdInMessages": false,
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 760,
-        "y": 240,
+        "x": 950,
+        "y": 220,
         "wires": [
             []
         ]
     },
     {
-        "id": "addc791b3773feab",
+        "id": "47db2a816bd5baba",
         "type": "ui_template",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "group": "group_header",
         "name": "效能監控與純CSS圓環UI",
         "order": 3,
         "width": 12,
         "height": 0,
-        "format": "<div class=\"card-box\">\n    <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;\">\n        <b style=\"font-size: 1.05rem; color: #ffffff;\">📊 生產力效能監控 (白名單佔比)</b>\n        <span style=\"background: #111111; border: 1px solid #1f1f1f; color: #94a3b8; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem;\">\n            及格線：80%\n        </span>\n    </div>\n\n    <div style=\"display: flex; justify-content: center; align-items: center; margin: 16px 0;\">\n        <div style=\"width: 150px; height: 150px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 15px rgba(0,0,0,0.6);\"\n             ng-style=\"{'background': 'conic-gradient(' + me.ringColor + ' ' + me.prodRatio + '%, #1f1f1f 0%)'}\">\n            <div style=\"width: 114px; height: 114px; background: #0a0a0a; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center;\">\n                <span style=\"font-size: 2rem; font-weight: bold; color: #ffffff; font-family: monospace;\">{{me.prodRatio}}%</span>\n                <span style=\"font-size: 0.78rem; color: #94a3b8;\">生產力佔比</span>\n            </div>\n        </div>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;\">\n        <div style=\"background: #064e3b; border: 1px solid #059669; padding: 10px; border-radius: 8px; text-align: center;\">\n            <div style=\"color: #34d399; font-weight: bold; font-size: 0.9rem;\">白名單 (生產力)</div>\n            <div style=\"font-size: 1.2rem; color: #ffffff; margin-top: 4px; font-family: monospace;\">\n                {{me.wlText}}\n            </div>\n        </div>\n        <div style=\"background: #450a0a; border: 1px solid #dc2626; padding: 10px; border-radius: 8px; text-align: center;\">\n            <div style=\"color: #f87171; font-weight: bold; font-size: 0.9rem;\">非相關 / 閒置</div>\n            <div style=\"font-size: 1.2rem; color: #ffffff; margin-top: 4px; font-family: monospace;\">\n                {{me.idleText}}\n            </div>\n        </div>\n    </div>\n\n    <div style=\"background: #111111; border: 1px solid #1f1f1f; border-radius: 6px; padding: 8px; text-align: center; margin-top: 12px; font-size: 0.82rem; color: #94a3b8;\">\n        標準：下班分數 <span style=\"color: #34d399; font-weight: bold;\">≥ 80 分</span> 判定為 Performance 良好 (Green)\n    </div>\n</div>\n\n<script>\n(function(scope) {\n    scope.me = {\n        prodRatio: 100,\n        ringColor: '#10b981',\n        wlText: '0 分 00 秒',\n        idleText: '0 分 00 秒'\n    };\n    scope.$watch('msg', function(m) {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        if (m && m.usersMap && m.usersMap[uid]) {\n            scope.me = m.usersMap[uid];\n        }\n    });\n})(scope);\n</script>",
+        "format": "<div class=\"card-box\">\n    <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;\">\n        <b style=\"font-size: 1.05rem; color: #ffffff;\">📊 生產力效能監控 (白名單佔比)</b>\n        <span style=\"background: #111111; border: 1px solid #1f1f1f; color: #94a3b8; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem;\">\n            及格線：80%\n        </span>\n    </div>\n\n    <div style=\"display: flex; justify-content: center; align-items: center; margin: 16px 0;\">\n        <div style=\"width: 150px; height: 150px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 15px rgba(0,0,0,0.6);\"\n             ng-style=\"{'background': 'conic-gradient(' + me.ringColor + ' ' + me.prodRatio + '%, #1f1f1f 0%)'}\">\n            <div style=\"width: 114px; height: 114px; background: #0a0a0a; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center;\">\n                <span style=\"font-size: 2rem; font-weight: bold; color: #ffffff; font-family: monospace;\">{{me.prodRatio}}%</span>\n                <span style=\"font-size: 0.78rem; color: #94a3b8;\">生產力佔比</span>\n            </div>\n        </div>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;\">\n        <div style=\"background: #064e3b; border: 1px solid #059669; padding: 10px; border-radius: 8px; text-align: center;\">\n            <div style=\"color: #34d399; font-weight: bold; font-size: 0.9rem;\">🟢 白名單 (生產力)</div>\n            <div style=\"font-size: 1.2rem; color: #ffffff; margin-top: 4px; font-family: monospace;\">\n                {{me.wlText}}\n            </div>\n        </div>\n        <div style=\"background: #450a0a; border: 1px solid #dc2626; padding: 10px; border-radius: 8px; text-align: center;\">\n            <div style=\"color: #f87171; font-weight: bold; font-size: 0.9rem;\">🔴 非相關 / 閒置</div>\n            <div style=\"font-size: 1.2rem; color: #ffffff; margin-top: 4px; font-family: monospace;\">\n                {{me.idleText}}\n            </div>\n        </div>\n    </div>\n\n    <div style=\"background: #1e293b; border: 1px solid #334155; padding: 10px 14px; border-radius: 8px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center;\">\n        <span style=\"color: #cbd5e1; font-weight: bold; font-size: 0.9rem;\">⚪ 中性時間（系統檢視・不計入加減分）</span>\n        <span style=\"font-size: 1.15rem; color: #f8fafc; font-weight: bold; font-family: monospace;\">\n            {{me.neutralText || '0 分 00 秒'}}\n        </span>\n    </div>\n\n    <div style=\"background: #111111; border: 1px solid #1f1f1f; border-radius: 6px; padding: 8px; text-align: center; margin-top: 12px; font-size: 0.82rem; color: #94a3b8;\">\n        標準：下班分數 <span style=\"color: #34d399; font-weight: bold;\">≥ 80 分</span> 判定為 Performance 良好 (Green)\n    </div>\n</div>\n\n<script>\n(function(scope) {\n    scope.me = {\n        prodRatio: 100,\n        ringColor: '#10b981',\n        wlText: '0 分 00 秒',\n        idleText: '0 分 00 秒',\n        neutralText: '0 分 00 秒'\n    };\n    function updateView(m) {\n        var uid = localStorage.getItem('nr_att_userId') || 'EMP001';\n        var map = (m && m.payload && m.payload.usersMap) || (m && m.usersMap);\n        if (map && map[uid]) {\n            scope.me = Object.assign({}, map[uid]);\n        }\n    }\n    scope.$watch('msg.tick', function() { updateView(scope.msg); });\n    scope.$watch('msg', function(m) { updateView(m); }, true);\n})(scope);\n</script>",
         "storeOutMessages": true,
         "fwdInMessages": false,
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 760,
+        "x": 970,
         "y": 320,
         "wires": [
             []
         ]
     },
     {
-        "id": "332dad1398eb745c",
+        "id": "c69c25a7fc4f1255",
         "type": "function",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "name": "處理獨立登入與上下班打卡 (台灣時區)",
-        "func": "const fs = global.get('fs');\nlet users = flow.get('users') || {};\nconst payload = msg.payload || {};\nconst action = payload.action;\n\nfunction formatTime(d) {\n    return d.toLocaleTimeString('zh-TW', {\n        timeZone: 'Asia/Taipei',\n        hour12: false,\n        hour: '2-digit',\n        minute: '2-digit',\n        second: '2-digit'\n    });\n}\n\nfunction formatDate(d) {\n    return d.toLocaleDateString('en-CA', {\n        timeZone: 'Asia/Taipei'\n    });\n}\n\nfunction formatSecText(sec) {\n    const m = Math.floor(sec / 60);\n    const s = sec % 60;\n    return `${m} 分 ${String(s).padStart(2, '0')} 秒`;\n}\n\nfunction buildAllUsersMap(allUsers) {\n    const map = {};\n    for (const k in allUsers) {\n        const u = allUsers[k];\n        const total = u.wlSeconds + u.idleSeconds;\n        const ratio = total > 0 ? Math.round((u.wlSeconds / total) * 100) : 100;\n        const totalHrs = u.totalSeconds / 3600;\n        const normalHrs = Math.min(8, totalHrs);\n        const otTotal = Math.max(0, totalHrs - 8);\n        const ot1 = Math.min(2, otTotal);\n        const ot2 = Math.min(2, Math.max(0, otTotal - 2));\n        map[k] = {\n            ...u,\n            prodRatio: ratio,\n            ringColor: ratio >= 80 ? '#10b981' : '#ef4444',\n            wlText: formatSecText(u.wlSeconds),\n            idleText: formatSecText(u.idleSeconds),\n            normalHours: normalHrs.toFixed(2),\n            otTotalHours: otTotal.toFixed(2),\n            otTier1Hours: ot1.toFixed(2),\n            otTier2Hours: ot2.toFixed(2)\n        };\n    }\n    return map;\n}\n\nlet uid = (payload.userId || 'EMP001').trim().toUpperCase();\n\nif (!users[uid]) {\n    users[uid] = {\n        userId: uid,\n        userName: payload.userName || uid,\n        status: '尚未打卡',\n        clockInTime: '--:--:--',\n        clockOutTime: '--:--:--',\n        clockInTs: null,\n        currentUrl: 'https://github.com',\n        isWhitelist: true,\n        wlSeconds: 0,\n        idleSeconds: 0,\n        totalSeconds: 0\n    };\n}\n\nif (action === 'login') {\n    if (payload.userName) users[uid].userName = payload.userName;\n} else if (action === 'clock_in') {\n    const now = new Date();\n    users[uid].status = '上班中';\n    users[uid].clockInTime = formatTime(now);\n    users[uid].clockOutTime = '--:--:--';\n    users[uid].clockInTs = now.getTime();\n    users[uid].wlSeconds = 0;\n    users[uid].idleSeconds = 0;\n    users[uid].totalSeconds = 0;\n} else if (action === 'clock_out') {\n    const now = new Date();\n    users[uid].status = '已下班';\n    users[uid].clockOutTime = formatTime(now);\n\n    const mapSnap = buildAllUsersMap(users);\n    const dataSnap = mapSnap[uid];\n    const dateStr = formatDate(now);\n    const perfLabel = dataSnap.prodRatio >= 80 ? 'Green (良好)' : 'Red (待加強)';\n    const logPath = '/data/attendance_log.csv';\n    const header = '\\uFEFF日期,員工編號,姓名,上班時間,下班時間,正常工時(hr),加班時數(hr),白名單秒數,非相關秒數,生產力佔比(%),效能判定\\n';\n    const row = `${dateStr},${users[uid].userId},${users[uid].userName},${users[uid].clockInTime},${users[uid].clockOutTime},${dataSnap.normalHours},${dataSnap.otTotalHours},${users[uid].wlSeconds},${users[uid].idleSeconds},${dataSnap.prodRatio}%,${perfLabel}\\n`;\n\n    try {\n        if (fs && !fs.existsSync(logPath)) {\n            fs.writeFileSync(logPath, header, 'utf8');\n        }\n        if (fs) {\n            fs.appendFileSync(logPath, row, 'utf8');\n        }\n    } catch (e) {\n        node.warn('寫入 CSV 失敗: ' + e.message);\n    }\n}\n\nflow.set('users', users);\nreturn { usersMap: buildAllUsersMap(users) };",
-        "outputs": 1,
+        "func": "const fs = global.get('fs');\nlet users = flow.get('users') || {};\nconst payload = msg.payload || {};\nconst action = payload.action;\n\nfunction formatTime(d) {\n    return d.toLocaleTimeString('zh-TW', {\n        timeZone: 'Asia/Taipei',\n        hour12: false,\n        hour: '2-digit',\n        minute: '2-digit',\n        second: '2-digit'\n    });\n}\n\nfunction formatDate(d) {\n    return d.toLocaleDateString('en-CA', {\n        timeZone: 'Asia/Taipei'\n    });\n}\n\nfunction formatSecText(sec) {\n    const m = Math.floor(sec / 60);\n    const s = sec % 60;\n    return `${m} 分 ${String(s).padStart(2, '0')} 秒`;\n}\n\nfunction buildAllUsersMap(allUsers) {\n    const map = {};\n    for (const k in allUsers) {\n        const u = allUsers[k];\n        const activeTotal = (u.wlSeconds || 0) + (u.idleSeconds || 0);\n        const ratio = activeTotal > 0 ? Math.round(((u.wlSeconds || 0) / activeTotal) * 100) : 100;\n        const totalHrs = (u.totalSeconds || 0) / 3600;\n        const normalHrs = Math.min(8, totalHrs);\n        const otTotal = Math.max(0, totalHrs - 8);\n        const ot1 = Math.min(2, otTotal);\n        const ot2 = Math.min(2, Math.max(0, otTotal - 2));\n        map[k] = {\n            ...u,\n            prodRatio: ratio,\n            ringColor: ratio >= 80 ? '#10b981' : '#ef4444',\n            wlText: formatSecText(u.wlSeconds || 0),\n            idleText: formatSecText(u.idleSeconds || 0),\n            neutralText: formatSecText(u.neutralSeconds || 0),\n            normalHours: normalHrs.toFixed(2),\n            otTotalHours: otTotal.toFixed(2),\n            otTier1Hours: ot1.toFixed(2),\n            otTier2Hours: ot2.toFixed(2)\n        };\n    }\n    return map;\n}\n\nlet uid = (payload.userId || 'EMP001').trim().toUpperCase();\n\nif (!users[uid]) {\n    users[uid] = {\n        userId: uid,\n        userName: payload.userName || uid,\n        status: '尚未打卡',\n        clockInTime: '--:--:--',\n        clockOutTime: '--:--:--',\n        clockInTs: null,\n        currentUrl: 'https://github.com',\n        isWhitelist: true,\n        isNeutral: true,\n        wlSeconds: 0,\n        idleSeconds: 0,\n        neutralSeconds: 0,\n        totalSeconds: 0\n    };\n}\n\nlet sheetMsg = null;\n\nif (action === 'login') {\n    if (payload.userName) users[uid].userName = payload.userName;\n} else if (action === 'neutral_ping') {\n    users[uid].isNeutral = true;\n    flow.set('users', users);\n    return null;\n} else if (action === 'clock_in') {\n    const now = new Date();\n    users[uid].status = '上班中';\n    users[uid].clockInTime = formatTime(now);\n    users[uid].clockOutTime = '--:--:--';\n    users[uid].clockInTs = now.getTime();\n    users[uid].isNeutral = true;\n    users[uid].wlSeconds = 0;\n    users[uid].idleSeconds = 0;\n    users[uid].neutralSeconds = 0;\n    users[uid].totalSeconds = 0;\n} else if (action === 'clock_out') {\n    const now = new Date();\n    users[uid].status = '已下班';\n    users[uid].clockOutTime = formatTime(now);\n\n    const mapSnap = buildAllUsersMap(users);\n    const dataSnap = mapSnap[uid];\n    const dateStr = formatDate(now);\n    const perfLabel = dataSnap.prodRatio >= 80 ? 'Green (良好)' : 'Red (待加強)';\n    const logPath = '/data/attendance_log.csv';\n    const header = '\\uFEFF日期,員工編號,姓名,上班時間,下班時間,正常工時(hr),加班時數(hr),白名單秒數,非相關秒數,中性系統秒數,生產力佔比(%),效能判定\\n';\n    const row = `${dateStr},${users[uid].userId},${users[uid].userName},${users[uid].clockInTime},${users[uid].clockOutTime},${dataSnap.normalHours},${dataSnap.otTotalHours},${users[uid].wlSeconds},${users[uid].idleSeconds},${users[uid].neutralSeconds || 0},${dataSnap.prodRatio}%,${perfLabel}\\n`;\n\n    try {\n        if (fs && !fs.existsSync(logPath)) fs.writeFileSync(logPath, header, 'utf8');\n        if (fs) fs.appendFileSync(logPath, row, 'utf8');\n    } catch (e) {\n        node.warn('寫入 CSV 失敗: ' + e.message);\n    }\n\n    sheetMsg = {\n        headers: { 'Content-Type': 'application/json' },\n        payload: {\n            date: dateStr,\n            userId: users[uid].userId,\n            userName: users[uid].userName,\n            clockInTime: users[uid].clockInTime,\n            clockOutTime: users[uid].clockOutTime,\n            normalHours: dataSnap.normalHours,\n            otTotalHours: dataSnap.otTotalHours,\n            wlSeconds: users[uid].wlSeconds,\n            idleSeconds: users[uid].idleSeconds,\n            neutralSeconds: users[uid].neutralSeconds || 0,\n            prodRatio: dataSnap.prodRatio,\n            perfLabel: perfLabel\n        }\n    };\n}\n\nflow.set('users', users);\nreturn [{ tick: Date.now(), usersMap: buildAllUsersMap(users) }, sheetMsg];",
+        "outputs": 2,
+        "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 460,
-        "y": 240,
+        "x": 530,
+        "y": 220,
         "wires": [
             [
-                "8debc9eb09278322",
-                "7cb339ce0ee6fdb8",
-                "addc791b3773feab"
-            ]
+                "828a43082aca695a",
+                "350b7dc18a0a9bce",
+                "47db2a816bd5baba"
+            ],
+            []
         ]
     },
     {
-        "id": "9b1a9da6598d9bf9",
+        "id": "8b98357fe5f54eea",
         "type": "inject",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "name": "每秒獨立計時",
         "props": [
             {
@@ -274,35 +277,36 @@
         "y": 340,
         "wires": [
             [
-                "2df5765d292a2c42"
+                "34874fbf8b4ae7b8"
             ]
         ]
     },
     {
-        "id": "2df5765d292a2c42",
+        "id": "34874fbf8b4ae7b8",
         "type": "function",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "name": "全體員工秒數累計 & 同步最新狀態",
-        "func": "let users = flow.get('users') || {};\n\nfunction formatSecText(sec) {\n    const m = Math.floor(sec / 60);\n    const s = sec % 60;\n    return `${m} 分 ${String(s).padStart(2, '0')} 秒`;\n}\n\nconst map = {};\nfor (const uid in users) {\n    if (users[uid].status === '上班中') {\n        users[uid].totalSeconds += 1;\n        if (users[uid].isWhitelist) {\n            users[uid].wlSeconds += 1;\n        } else {\n            users[uid].idleSeconds += 1;\n        }\n    }\n    const u = users[uid];\n    const total = u.wlSeconds + u.idleSeconds;\n    const ratio = total > 0 ? Math.round((u.wlSeconds / total) * 100) : 100;\n    const totalHrs = u.totalSeconds / 3600;\n    const normalHrs = Math.min(8, totalHrs);\n    const otTotal = Math.max(0, totalHrs - 8);\n    const ot1 = Math.min(2, otTotal);\n    const ot2 = Math.min(2, Math.max(0, otTotal - 2));\n    map[uid] = {\n        ...u,\n        prodRatio: ratio,\n        ringColor: ratio >= 80 ? '#10b981' : '#ef4444',\n        wlText: formatSecText(u.wlSeconds),\n        idleText: formatSecText(u.idleSeconds),\n        normalHours: normalHrs.toFixed(2),\n        otTotalHours: otTotal.toFixed(2),\n        otTier1Hours: ot1.toFixed(2),\n        otTier2Hours: ot2.toFixed(2)\n    };\n}\n\nflow.set('users', users);\nreturn { usersMap: map };",
+        "func": "let users = flow.get('users') || {};\n\nfunction formatSecText(sec) {\n    const m = Math.floor(sec / 60);\n    const s = sec % 60;\n    return `${m} 分 ${String(s).padStart(2, '0')} 秒`;\n}\n\nconst map = {};\nfor (const k in users) {\n    const u = users[k];\n    if (u.status === '上班中') {\n        u.totalSeconds = (u.totalSeconds || 0) + 1;\n\n        if (u.isNeutral) {\n            u.neutralSeconds = (u.neutralSeconds || 0) + 1;\n        } else if (u.isWhitelist) {\n            u.wlSeconds = (u.wlSeconds || 0) + 1;\n        } else {\n            u.idleSeconds = (u.idleSeconds || 0) + 1;\n        }\n    }\n\n    const activeTotal = (u.wlSeconds || 0) + (u.idleSeconds || 0);\n    const ratio = activeTotal > 0 ? Math.round(((u.wlSeconds || 0) / activeTotal) * 100) : 100;\n    const totalHrs = (u.totalSeconds || 0) / 3600;\n    const normalHrs = Math.min(8, totalHrs);\n    const otTotal = Math.max(0, totalHrs - 8);\n    const ot1 = Math.min(2, otTotal);\n    const ot2 = Math.min(2, Math.max(0, otTotal - 2));\n\n    map[k] = {\n        ...u,\n        prodRatio: ratio,\n        ringColor: ratio >= 80 ? '#10b981' : '#ef4444',\n        wlText: formatSecText(u.wlSeconds || 0),\n        idleText: formatSecText(u.idleSeconds || 0),\n        neutralText: formatSecText(u.neutralSeconds || 0),\n        normalHours: normalHrs.toFixed(2),\n        otTotalHours: otTotal.toFixed(2),\n        otTier1Hours: ot1.toFixed(2),\n        otTier2Hours: ot2.toFixed(2)\n    };\n}\n\nflow.set('users', users);\nmsg.tick = Date.now();\nmsg.payload = { usersMap: map };\nreturn msg;",
         "outputs": 1,
+        "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 460,
+        "x": 420,
         "y": 340,
         "wires": [
             [
-                "8debc9eb09278322",
-                "7cb339ce0ee6fdb8",
-                "addc791b3773feab"
+                "828a43082aca695a",
+                "350b7dc18a0a9bce",
+                "47db2a816bd5baba"
             ]
         ]
     },
     {
-        "id": "71bd1250843e5823",
+        "id": "07983742b64b0999",
         "type": "http in",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "name": "接收油猴腳本網址 API (/track-url)",
         "url": "/track-url",
         "method": "post",
@@ -312,18 +316,19 @@
         "y": 440,
         "wires": [
             [
-                "07227562e008395f",
-                "3a84cd7d117ace71"
+                "20d522feabaac8bd",
+                "11ad110231030c5f"
             ]
         ]
     },
     {
-        "id": "07227562e008395f",
+        "id": "20d522feabaac8bd",
         "type": "function",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "name": "依員工編號獨立更新網址",
-        "func": "let users = flow.get('users') || {};\nconst whitelist = flow.get('whitelist') || [];\nconst body = msg.payload || {};\nconst uid = (body.userId || '').trim().toUpperCase();\nconst url = (body.url || '').trim();\n\nif (uid && url) {\n    if (!users[uid]) {\n        users[uid] = {\n            userId: uid,\n            userName: uid,\n            status: '尚未打卡',\n            clockInTime: '--:--:--',\n            clockOutTime: '--:--:--',\n            clockInTs: null,\n            currentUrl: url,\n            isWhitelist: true,\n            wlSeconds: 0,\n            idleSeconds: 0,\n            totalSeconds: 0\n        };\n    }\n    users[uid].currentUrl = url;\n    users[uid].isWhitelist = whitelist.some(domain => url.toLowerCase().includes(domain.toLowerCase()));\n    flow.set('users', users);\n}\nreturn null;",
+        "func": "let users = flow.get('users') || {};\nconst data = msg.payload || {};\nconst uid = (data.userId || '').trim().toUpperCase();\nconst url = (data.url || '').trim();\n\nif (!uid || !url || !users[uid]) {\n    return null;\n}\n\nconst lowerUrl = url.toLowerCase();\nconst isSystemPage = lowerUrl.includes(\"onrender.com\");\n\nif (isSystemPage) {\n    users[uid].isNeutral = true;\n    flow.set('users', users);\n    msg.payload = users[uid];\n    return msg;\n}\n\nconst whitelist = [\n    \"github.com\",\n    \"stackoverflow.com\",\n    \"google.com\",\n    \"chatgpt.com\",\n    \"gemini.google.com\",\n    \"notion.so\",\n    \"nkust.edu.tw\",\n    \"localhost\",\n    \"127.0.0.1\"\n];\n\nconst matched = whitelist.some(domain => lowerUrl.includes(domain));\n\nusers[uid].currentUrl = url;\nusers[uid].isWhitelist = matched;\nusers[uid].isNeutral = false;\n\nflow.set('users', users);\nmsg.payload = users[uid];\nreturn msg;",
         "outputs": 1,
+        "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
@@ -335,9 +340,9 @@
         ]
     },
     {
-        "id": "3a84cd7d117ace71",
+        "id": "11ad110231030c5f",
         "type": "http response",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "name": "回應 200 OK",
         "statusCode": "200",
         "headers": {
@@ -348,9 +353,9 @@
         "wires": []
     },
     {
-        "id": "7339cbe75d25f702",
+        "id": "6fc0dc4fe75e386b",
         "type": "http in",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "name": "匯出考勤報表 API (/export-excel)",
         "url": "/export-excel",
         "method": "get",
@@ -360,16 +365,16 @@
         "y": 540,
         "wires": [
             [
-                "2df64ed9375614ba"
+                "28c6bb6b600aa5cd"
             ]
         ]
     },
     {
-        "id": "2df64ed9375614ba",
+        "id": "28c6bb6b600aa5cd",
         "type": "function",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "name": "讀取 CSV 報表檔",
-        "func": "const fs = global.get('fs');\nconst logPath = '/data/attendance_log.csv';\nlet csvContent = '\\uFEFF日期,員工編號,姓名,上班時間,下班時間,正常工時(hr),加班時數(hr),白名單秒數,非相關秒數,生產力佔比(%),效能判定\\n';\n\ntry {\n    if (fs && fs.existsSync(logPath)) {\n        csvContent = fs.readFileSync(logPath, 'utf8');\n    }\n} catch (e) {\n    node.warn('讀取 CSV 失敗: ' + e.message);\n}\n\nmsg.payload = csvContent;\nmsg.headers = {\n    'Content-Type': 'text/csv; charset=utf-8',\n    'Content-Disposition': 'attachment; filename=\"attendance_report.csv\"'\n};\nreturn msg;",
+        "func": "const fs = global.get('fs');\nconst logPath = '/data/attendance_log.csv';\nlet csvContent = '\\uFEFF日期,員工編號,姓名,上班時間,下班時間,正常工時(hr),加班時數(hr),白名單秒數,非相關秒數,中性系統秒數,生產力佔比(%),效能判定\\n';\n\ntry {\n    if (fs && fs.existsSync(logPath)) {\n        csvContent = fs.readFileSync(logPath, 'utf8');\n    }\n} catch (e) {\n    node.warn('讀取 CSV 失敗: ' + e.message);\n}\n\nmsg.payload = csvContent;\nmsg.headers = {\n    'Content-Type': 'text/csv; charset=utf-8',\n    'Content-Disposition': 'attachment; filename=\"attendance_report.csv\"'\n};\nreturn msg;",
         "outputs": 1,
         "noerr": 0,
         "initialize": "",
@@ -379,14 +384,14 @@
         "y": 540,
         "wires": [
             [
-                "4820748632b0e6fc"
+                "5cb0754e89026201"
             ]
         ]
     },
     {
-        "id": "4820748632b0e6fc",
+        "id": "5cb0754e89026201",
         "type": "http response",
-        "z": "ceec7a3b96e0c15c",
+        "z": "d743d8407d827d21",
         "name": "下載 CSV 檔案",
         "statusCode": "200",
         "headers": {},
@@ -395,7 +400,7 @@
         "wires": []
     },
     {
-        "id": "eea16f0c7b34d705",
+        "id": "e0167db23e5b1534",
         "type": "global-config",
         "env": [],
         "modules": {
